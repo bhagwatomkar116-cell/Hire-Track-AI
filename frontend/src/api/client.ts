@@ -23,3 +23,34 @@ export async function matchSkills(request: MatchRequest): Promise<MatchResponse>
   });
   return handleResponse<MatchResponse>(response);
 }
+
+export interface UploadResponse {
+  success: boolean;
+  file_id: string;
+  filename: string;
+  url: string;
+  size_bytes: number;
+  content_type: string;
+}
+
+export async function uploadResume(file: File): Promise<UploadResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const response = await fetch(`${API_BASE}/upload/resume`, {
+    method: 'POST',
+    body: formData,
+  });
+  return handleResponse<UploadResponse>(response);
+}
+
+export async function uploadJobDescription(file: File): Promise<UploadResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const response = await fetch(`${API_BASE}/upload/job-description`, {
+    method: 'POST',
+    body: formData,
+  });
+  return handleResponse<UploadResponse>(response);
+}

@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Target, Sparkles, Loader2 } from 'lucide-react';
+import { Target, Sparkles, Loader2, Upload, FileText, X, Download } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Textarea } from '../components/ui/Textarea';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/Card';
 import { MatchingResults } from '../components/skill/MatchingResults';
 import { matchSkills } from '../api/client';
+import { uploadJobDescription } from '../api/client';
 import type { MatchResponse, MatchRequest } from '../types/match';
 
 const SAMPLE_RESUME = `John Doe
@@ -56,6 +57,10 @@ export function Match() {
   const [result, setResult] = useState<MatchResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [jobUploading, setJobUploading] = useState(false);
+  const [jobFile, setJobFile] = useState<File | null>(null);
+  const [jobFileUrl, setJobFileUrl] = useState<string | null>(null);
+  const jobFileRef = useRef<HTMLInputElement>(null);
 
   const extractSkills = (text: string): string[] => {
     const lines = text.split('\n');
@@ -109,27 +114,61 @@ export function Match() {
     }
   };
 
+  const handleJobFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.type !== 'application/pdf') {
+      alert('Please upload a PDF file');
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      alert('File size must be less than 10MB');
+      return;
+    }
+
+    setJobUploading(true);
+    setJobFile(file);
+
+    try {
+      const response = await uploadJobDescription(file);
+      setJobFileUrl(response.url);
+      setJobText(`[Uploaded PDF: ${file.name}]\n\n${jobText}`);
+    } catch (error) {
+      alert(error instanceof Error ? error.message : 'Failed to upload job description');
+    } finally {
+      setJobUploading(false);
+      if (jobFileRef.current) {
+        jobFileRef.current.value = '';
+      }
+    }
+  };
+
+  const removeJobFile = () => {
+    setJobFile(null);
+    setJobFileUrl(null);
+  };
+
   return (
     <div className="space-y-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        className="page-header"
       >
         <div>
-          <h1 className="text-2xl font-bold text-surface-900 flex items-center gap-3">
-            <Target className="w-8 h-8" />
+          <h1 className="page-header-title">
+            <Target className="w-7 h-7" />
             Skill Match
           </h1>
-          <p className="text-surface-500 mt-1">
-            Analyze how well your skills match job requirements
-          </p>
+          <p className="page-header-subtitle">Analyze how well your skills match job requirements</p>
         </div>
         <div className="flex gap-3">
           <Button variant="secondary" onClick={() => { setResumeText(SAMPLE_RESUME); setJobText(SAMPLE_JOB); setResult(null); setError(null); }}>
             Load Sample Data
           </Button>
-          <Button onClick={handleAnalyze} disabled={loading} size="lg">
+          <Button onClick={handleAnalyze} disabled={loading} size="lg" className="btn-primary">
             {loading ? (
               <>
                 <Loader2 className="w-5 h-5 mr-2 animate-spin" />
@@ -149,7 +188,7 @@ export function Match() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 rounded-lg bg-red-50 border border-red-200 text-red-700"
+          className="p-4 rounded-lg bg-danger-50 border border-danger-200 text-danger-700"
           role="alert"
         >
           {error}
@@ -162,7 +201,7 @@ export function Match() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
         >
-          <Card>
+          <Card className="card-elevated">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
@@ -188,16 +227,86 @@ export function Match() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card>
+          <Card className="card-elevated">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle>Job Description</CardTitle>
-                  <CardDescription>Copy or paste job description here</CardDescription>
+                  <CardDescription>Upload PDF or paste job description here</CardDescription>
                 </div>
+                <label htmlFor="job-file-upload" className="cursor-pointer">
+                  <Button variant="secondary" size="sm" disabled={jobUploading}>
+                    {jobUploading ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Uploading...
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4 mr-2" />
+                        Upload PDF
+                      </>
+                    )}
+                  </Button>
+                  <input
+                    ref={jobFileRef}
+                    id="job-file-upload"
+                    type="file"
+                    accept="application/pdf"
+                    onChange={handleJobFileSelect}
+                    className="hidden"
+                    disabled={jobUploading}
+                  />
+                </label>
               </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
+              {/* PDF Upload Zone */}
+              <div className="upload-zone" onClick={() => jobFileRef.current?.click()}>
+                <input
+                  ref={jobFileRef}
+                  type="file"
+                  accept="application/pdf"
+                  onChange={handleJobFileSelect}
+                  className="absolute inset-0 opacity-0 cursor-pointer"
+                  disabled={jobUploading}
+                />
+                <div className="relative z-10">
+                  {jobUploading ? (
+                    <div className="flex items-center justify-center gap-2 text-primary-600">
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Uploading...</span>
+                    </div>
+                  ) : jobFileUrl ? (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-center gap-3 p-3 bg-primary-50 rounded-lg">
+                        <FileText className="w-6 h-6 text-primary-600" />
+                        <div className="text-left">
+                          <p className="font-medium text-primary-900">PDF Uploaded</p>
+                          <p className="text-sm text-primary-700">{jobFile?.name}</p>
+                        </div>
+                        <button
+                          onClick={removeJobFile}
+                          className="p-1 text-primary-500 hover:text-primary-700 hover:bg-primary-100 rounded transition-colors"
+                          aria-label="Remove file"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                      <p className="text-sm text-surface-500">PDF content extracted above. You can edit the text below.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="w-12 h-12 mx-auto text-surface-300 group-hover:text-primary-500 transition-colors">
+                        <Upload className="w-12 h-12" />
+                      </div>
+                      <p className="text-surface-600">Click or drag to upload PDF job description</p>
+                      <p className="text-xs text-surface-400">Max 10MB • PDF only</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <Textarea
                 value={jobText}
                 onChange={(e) => setJobText(e.target.value)}

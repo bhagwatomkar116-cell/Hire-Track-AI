@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.database import init_db
-from app.routers import matching
+from app.routers import matching, upload
 
 
 def create_app() -> FastAPI:
@@ -22,6 +22,7 @@ def create_app() -> FastAPI:
     )
 
     app.include_router(matching.router)
+    app.include_router(upload.router)
 
     @app.on_event("startup")
     async def startup():

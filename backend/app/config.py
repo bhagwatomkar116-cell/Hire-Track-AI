@@ -11,5 +11,14 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     CORS_ORIGINS: str = "http://localhost:5173"
 
+    # Supabase
+    SUPABASE_URL: str = ""
+    SUPABASE_KEY: str = ""
+    SUPABASE_SERVICE_KEY: str = ""
+
+    # File upload
+    MAX_FILE_SIZE_MB: int = 10
+    ALLOWED_FILE_TYPES: str = "application/pdf"
+
 
 settings = Settings()
