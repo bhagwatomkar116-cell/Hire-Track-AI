@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, Sun, User, LogOut, Settings, Bell, ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { Menu, Moon, Sun, User, LogOut, Settings, Bell, ChevronDown } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import { cn } from '../../lib/utils';
 import { Avatar } from '../ui/Avatar';
 
@@ -18,6 +18,23 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
   const location = useLocation();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const darkMode = document.documentElement.classList.contains('dark');
+    setIsDark(darkMode);
+  }, []);
+
+  const toggleTheme = () => {
+    const newDark = !isDark;
+    setIsDark(newDark);
+    if (newDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', newDark ? 'dark' : 'light');
+  };
 
   return (
     <header className="header">
@@ -37,7 +54,7 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
-            <span className="font-semibold text-xl text-surface-900 hidden sm:block">HireTrack AI</span>
+            <span className="font-semibold text-xl text-surface-900 dark:text-surface-100 hidden sm:block">HireTrack AI</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
@@ -51,8 +68,8 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
                   className={cn(
                     'flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
                     isActive
-                      ? 'bg-primary-50 text-primary-700'
-                      : 'text-surface-600 hover:bg-surface-100 hover:text-surface-900'
+                      ? 'glass text-primary-700 dark:text-primary-300'
+                      : 'text-surface-600 dark:text-surface-400 hover:glass hover:text-surface-900 dark:hover:text-surface-100'
                   )}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -65,39 +82,43 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="p-2 rounded-lg text-surface-600 hover:bg-surface-100 hover:text-surface-900 transition-colors relative" aria-label="Notifications">
+          <button className="p-2 rounded-lg text-surface-600 dark:text-surface-400 hover:glass hover:text-surface-900 dark:hover:text-surface-100 transition-colors relative" aria-label="Notifications">
             <Bell className="w-5 h-5" />
             <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
           </button>
 
-          <button className="p-2 rounded-lg text-surface-600 hover:bg-surface-100 hover:text-surface-900 transition-colors" aria-label="Toggle theme">
-            <Sun className="w-5 h-5" />
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg text-surface-600 dark:text-surface-400 hover:glass hover:text-surface-900 dark:hover:text-surface-100 transition-colors"
+            aria-label="Toggle theme"
+          >
+            {isDark ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
           </button>
 
           <div className="relative">
             <button
               onClick={() => setIsProfileOpen(!isProfileOpen)}
-              className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-surface-100 transition-colors"
+              className="flex items-center gap-2 p-1.5 rounded-lg hover:glass transition-colors"
               aria-expanded={isProfileOpen}
               aria-haspopup="true"
             >
               <Avatar name="John Doe" size="sm" />
-              <span className="hidden md:block text-sm font-medium text-surface-700">John Doe</span>
+              <span className="hidden md:block text-sm font-medium text-surface-700 dark:text-surface-300">John Doe</span>
               <ChevronDown className="w-4 h-4 text-surface-500" />
             </button>
 
             <AnimatePresence>
               {isProfileOpen && (
                 <motion.div
-                  className="dropdown"
+                  className="dropdown glass"
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   role="menu"
                 >
-                  <div className="px-4 py-3 border-b border-surface-200">
-                    <p className="font-medium text-surface-900">John Doe</p>
-                    <p className="text-sm text-surface-500">john@example.com</p>
+                  <div className="px-4 py-3 border-b border-white/10 dark:border-white/5">
+                    <p className="font-medium text-surface-900 dark:text-surface-100">John Doe</p>
+                    <p className="text-sm text-surface-500 dark:text-surface-400">john@example.com</p>
                   </div>
                   <Link to="/profile" className="dropdown-item" role="menuitem">
                     <User className="w-4 h-4" /> Profile
@@ -105,8 +126,8 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
                   <Link to="/settings" className="dropdown-item" role="menuitem">
                     <Settings className="w-4 h-4" /> Settings
                   </Link>
-                  <div className="dropdown-divider" />
-                  <button className="dropdown-item text-red-600" role="menuitem">
+                  <div className="dropdown-divider border-white/10 dark:border-white/5" />
+                  <button className="dropdown-item text-red-600 dark:text-red-400" role="menuitem">
                     <LogOut className="w-4 h-4" /> Sign out
                   </button>
                 </motion.div>
@@ -119,7 +140,7 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
       {isMobileMenuOpen && (
         <AnimatePresence>
           <motion.div
-            className="lg:hidden border-t border-surface-200 bg-white animate-slide-down"
+            className="lg:hidden border-t border-surface-200 dark:border-surface-800 bg-white/80 dark:bg-surface-900/80 backdrop-blur-lg animate-slide-down"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -136,8 +157,8 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
                     className={cn(
                       'flex items-center gap-3 px-3 py-3 rounded-lg text-base font-medium transition-colors',
                       isActive
-                        ? 'bg-primary-50 text-primary-700'
-                        : 'text-surface-600 hover:bg-surface-100 hover:text-surface-900'
+                        ? 'glass text-primary-700 dark:text-primary-300'
+                        : 'text-surface-600 dark:text-surface-400 hover:glass hover:text-surface-900 dark:hover:text-surface-100'
                     )}
                   >
                     <Icon className="w-6 h-6" />

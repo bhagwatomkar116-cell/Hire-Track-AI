@@ -8,13 +8,14 @@ import { Match } from './pages/Match';
 import { Analytics } from './pages/Analytics';
 import { Settings } from './pages/Settings';
 import { Help } from './pages/Help';
+import { Home } from './pages/Home';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<Dashboard />} />
+          <Route index element={<Home />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="profile" element={<Profile />} />
           <Route path="resume" element={<Resume />} />
