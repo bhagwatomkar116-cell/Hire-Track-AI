@@ -1,0 +1,190 @@
+{
+  "programming-languages": {
+    "canonical": "Python",
+    "aliases": ["python", "py", "python3", "python 3"]
+  },
+  "javascript": {
+    "canonical": "JavaScript",
+    "aliases": ["javascript", "js", "ecmascript", "es6", "es2015"]
+  },
+  "typescript": {
+    "canonical": "TypeScript",
+    "aliases": ["typescript", "ts", "type script"]
+  },
+  "java": {
+    "canonical": "Java",
+    "aliases": ["java", "java 8", "java 11", "java 17", "jvm"]
+  },
+  "csharp": {
+    "canonical": "C#",
+    "aliases": ["c#", "csharp", "c sharp", ".net", "dotnet"]
+  },
+  "go": {
+    "canonical": "Go",
+    "aliases": ["go", "golang"]
+  },
+  "rust": {
+    "canonical": "Rust",
+    "aliases": ["rust", "rustlang"]
+  },
+  "cpp": {
+    "canonical": "C++",
+    "aliases": ["c++", "cpp", "c plus plus"]
+  },
+  "c": {
+    "canonical": "C",
+    "aliases": ["c", "c language"]
+  },
+  "ruby": {
+    "canonical": "Ruby",
+    "aliases": ["ruby", "ruby on rails", "rails"]
+  },
+  "php": {
+    "canonical": "PHP",
+    "aliases": ["php", "php 8"]
+  },
+  "swift": {
+    "canonical": "Swift",
+    "aliases": ["swift", "swiftui"]
+  },
+  "kotlin": {
+    "canonical": "Kotlin",
+    "aliases": ["kotlin", "kt"]
+  },
+  "sql": {
+    "canonical": "SQL",
+    "aliases": ["sql", "structured query language", "postgresql", "postgres", "mysql", "sqlite"]
+  },
+  "html": {
+    "canonical": "HTML",
+    "aliases": ["html", "html5", "hypertext markup language"]
+  },
+  "css": {
+    "canonical": "CSS",
+    "aliases": ["css", "css3", "cascading style sheets", "scss", "sass", "tailwind"]
+  },
+  "react": {
+    "canonical": "React",
+    "aliases": ["react", "reactjs", "react.js", "hooks"]
+  },
+  "vue": {
+    "canonical": "Vue.js",
+    "aliases": ["vue", "vuejs", "vue.js", "vue 3", "nuxt"]
+  },
+  "angular": {
+    "canonical": "Angular",
+    "aliases": ["angular", "angularjs", "angular.js", "ng"]
+  },
+  "nodejs": {
+    "canonical": "Node.js",
+    "aliases": ["node", "nodejs", "node.js", "express", "nestjs", "fastify"]
+  },
+  "django": {
+    "canonical": "Django",
+    "aliases": ["django", "django rest framework", "drf"]
+  },
+  "flask": {
+    "canonical": "Flask",
+    "aliases": ["flask", "flask-restful"]
+  },
+  "fastapi": {
+    "canonical": "FastAPI",
+    "aliases": ["fastapi", "fast api"]
+  },
+  "spring": {
+    "canonical": "Spring Boot",
+    "aliases": ["spring", "spring boot", "spring mvc", "spring framework"]
+  },
+  "aws": {
+    "canonical": "AWS",
+    "aliases": ["aws", "amazon web services", "ec2", "s3", "lambda", "rds", "dynamodb"]
+  },
+  "gcp": {
+    "canonical": "GCP",
+    "aliases": ["gcp", "google cloud", "google cloud platform", "cloud run", "firestore"]
+  },
+  "azure": {
+    "canonical": "Azure",
+    "aliases": ["azure", "microsoft azure", "azure functions"]
+  },
+  "docker": {
+    "canonical": "Docker",
+    "aliases": ["docker", "containerization", "containers"]
+  },
+  "kubernetes": {
+    "canonical": "Kubernetes",
+    "aliases": ["kubernetes", "k8s", "k3s", "eks", "gke", "aks"]
+  },
+  "terraform": {
+    "canonical": "Terraform",
+    "aliases": ["terraform", "tf", "iac", "infrastructure as code"]
+  },
+  "git": {
+    "canonical": "Git",
+    "aliases": ["git", "github", "gitlab", "bitbucket", "version control"]
+  },
+  "ci-cd": {
+    "canonical": "CI/CD",
+    "aliases": ["ci/cd", "cicd", "continuous integration", "continuous deployment", "github actions", "gitlab ci", "jenkins"]
+  },
+  "linux": {
+    "canonical": "Linux",
+    "aliases": ["linux", "ubuntu", "debian", "centos", "rhel", "bash", "shell scripting"]
+  },
+  "rest-api": {
+    "canonical": "REST API",
+    "aliases": ["rest", "rest api", "restful", "restful api", "api design"]
+  },
+  "graphql": {
+    "canonical": "GraphQL",
+    "aliases": ["graphql", "gql", "apollo"]
+  },
+  "redis": {
+    "canonical": "Redis",
+    "aliases": ["redis", "caching", "in-memory store"]
+  },
+  "mongodb": {
+    "canonical": "MongoDB",
+    "aliases": ["mongodb", "mongo", "nosql", "document database"]
+  },
+  "postgresql": {
+    "canonical": "PostgreSQL",
+    "aliases": ["postgresql", "postgres", "psql"]
+  },
+  "mysql": {
+    "canonical": "MySQL",
+    "aliases": ["mysql", "mariadb"]
+  },
+  "testing": {
+    "canonical": "Testing",
+    "aliases": ["testing", "unit testing", "integration testing", "pytest", "jest", "vitest", "tdd"]
+  },
+  "data-structures": {
+    "canonical": "Data Structures & Algorithms",
+    "aliases": ["data structures", "algorithms", "dsa", "leetcode", "competitive programming"]
+  },
+  "machine-learning": {
+    "canonical": "Machine Learning",
+    "aliases": ["machine learning", "ml", "deep learning", "tensorflow", "pytorch", "scikit-learn", "keras"]
+  },
+  "data-analysis": {
+    "canonical": "Data Analysis",
+    "aliases": ["data analysis", "pandas", "numpy", "data visualization", "matplotlib", "seaborn", "plotly"]
+  },
+  "git": {
+    "canonical": "Git",
+    "aliases": ["git", "github", "gitlab", "bitbucket", "version control"]
+  },
+  "agile": {
+    "canonical": "Agile/Scrum",
+    "aliases": ["agile", "scrum", "kanban", "sprint", "jira", "confluence"]
+  },
+  "communication": {
+    "canonical": "Communication",
+    "aliases": ["communication", "technical writing", "presentation", "documentation"]
+  },
+  "problem-solving": {
+    "canonical": "Problem Solving",
+    "aliases": ["problem solving", "debugging", "troubleshooting", "critical thinking"]
+  }
+}
